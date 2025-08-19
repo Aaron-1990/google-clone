@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS DESIGN SYSTEM ===== */
+        :root {
+            /* Colors */
+            --color-primary: #4285f4;
+            --color-primary-hover: #3367d6;
+            --color-secondary: #34a853;
+            --color-secondary-hover: #2d8f47;
+            --color-text-primary: #3c4043;
+            --color-text-secondary: #5f6368;
+            --color-border: #dadce0;
+            --color-border-hover: #dadce0;
+            --color-background: #ffffff;
+            --color-background-secondary: #f8f9fa;
+            --color-shadow-light: rgba(32, 33, 36, 0.28);
+            --color-shadow-search: rgba(32, 33, 36, 0.28);
+            
+            /* Typography */
+            --font-family-base: arial, sans-serif;
+            --font-size-small: 13px;
+            --font-size-base: 14px;
+            --font-size-medium: 16px;
+            --font-size-large: 20px;
+            
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-xxl: 48px;
+            
+            /* Border radius */
+            --radius-sm: 4px;
+            --radius-md: 24px;
+            --radius-lg: 8px;
+            
+            /* Transitions */
+            --transition-fast: 0.15s ease-in-out;
+            --transition-medium: 0.3s ease-in-out;
+            
+            /* Shadows */
+            --shadow-search: 0 2px 8px var(--color-shadow-search);
+            --shadow-search-hover: 0 4px 16px var(--color-shadow-search);
+            --shadow-button: 0 1px 1px rgba(0,0,0,.1);
+        }
+        
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+            color: var(--color-text-primary);
+            background-color: var(--color-background);
+            line-height: 1.4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .u-visually-hidden {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            border: 0 !important;
+        }
+        
+        /* ===== LAYOUT COMPONENTS ===== */
+        .l-header {
+            padding: var(--spacing-md) var(--spacing-lg);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .l-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 var(--spacing-lg);
+            margin-top: -100px; /* Ajuste para centrado visual */
+        }
+        
+        .l-footer {
+            background-color: var(--color-background-secondary);
+            border-top: 1px solid var(--color-border);
+        }
+        
+        /* ===== HEADER COMPONENTS ===== */
+        .c-nav {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .c-nav__link {
+            color: var(--color-text-primary);
+            text-decoration: none;
+            font-size: var(--font-size-small);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            transition: background-color var(--transition-fast);
+        }
+        
+        .c-nav__link:hover {
+            background-color: var(--color-background-secondary);
+        }
+        
+        .c-apps-menu {
+            width: 24px;
+            height: 24px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23666"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>') no-repeat center;
+            background-size: contain;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            transition: background-color var(--transition-fast);
+        }
+        
+        .c-apps-menu:hover {
+            background-color: var(--color-background-secondary);
+        }
+        
+        .c-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            font-size: var(--font-size-small);
+            cursor: pointer;
+            transition: transform var(--transition-fast);
+        }
+        
+        .c-avatar:hover {
+            transform: scale(1.05);
+        }
+        
+        /* ===== LOGO COMPONENT ===== */
+        .c-logo {
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .c-logo__text {
+            font-size: 90px;
+            font-weight: normal;
+            color: var(--color-text-primary);
+            letter-spacing: -5px;
+        }
+        
+        .c-logo__text .letter-g1 { color: #4285f4; }
+        .c-logo__text .letter-o1 { color: #ea4335; }
+        .c-logo__text .letter-o2 { color: #fbbc05; }
+        .c-logo__text .letter-g2 { color: #4285f4; }
+        .c-logo__text .letter-l { color: #34a853; }
+        .c-logo__text .letter-e { color: #ea4335; }
+        
+        /* ===== SEARCH COMPONENT ===== */
+        .c-search {
+            width: 100%;
+            max-width: 584px;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .c-search__container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .c-search__input {
+            width: 100%;
+            height: 44px;
+            padding: 0 45px 0 45px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-medium);
+            outline: none;
+            background-color: var(--color-background);
+            transition: box-shadow var(--transition-medium), border-color var(--transition-fast);
+        }
+        
+        .c-search__input:hover {
+            box-shadow: var(--shadow-search-hover);
+            border-color: transparent;
+        }
+        
+        .c-search__input:focus {
+            box-shadow: var(--shadow-search);
+            border-color: transparent;
+        }
+        
+        .c-search__icon {
+            position: absolute;
+            left: 14px;
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="21 21l-4.35-4.35"/></svg>') no-repeat center;
+            background-size: contain;
+            pointer-events: none;
+        }
+        
+        .c-search__mic {
+            position: absolute;
+            right: 14px;
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/><line x1="8" x2="16" y1="22" y2="22"/></svg>') no-repeat center;
+            background-size: contain;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            transition: background-color var(--transition-fast);
+        }
+        
+        .c-search__mic:hover {
+            background-color: var(--color-background-secondary);
+        }
+        
+        /* ===== BUTTONS COMPONENT ===== */
+        .c-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .c-button {
+            background-color: var(--color-background-secondary);
+            border: 1px solid var(--color-background-secondary);
+            border-radius: var(--radius-sm);
+            color: var(--color-text-primary);
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+            height: 36px;
+            padding: 0 var(--spacing-lg);
+            cursor: pointer;
+            transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+            min-width: 54px;
+        }
+        
+        .c-button:hover {
+            box-shadow: var(--shadow-button);
+            border-color: var(--color-border);
+        }
+        
+        .c-button:focus {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+        
+        .c-button:active {
+            transform: translateY(1px);
+        }
+        
+        /* ===== FOOTER COMPONENT ===== */
+        .c-footer__country {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-small);
+        }
+        
+        .c-footer__links {
+            padding: var(--spacing-md) var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+        
+        .c-footer__section {
+            display: flex;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+        
+        .c-footer__link {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-small);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            transition: background-color var(--transition-fast);
+        }
+        
+        .c-footer__link:hover {
+            background-color: var(--color-background);
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .l-header {
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+            
+            .l-main {
+                padding: 0 var(--spacing-md);
+                margin-top: -50px;
+            }
+            
+            .c-logo__text {
+                font-size: 60px;
+                letter-spacing: -3px;
+            }
+            
+            .c-search {
+                margin-bottom: var(--spacing-lg);
+            }
+            
+            .c-buttons {
+                gap: var(--spacing-sm);
+            }
+            
+            .c-button {
+                height: 32px;
+                font-size: var(--font-size-small);
+                padding: 0 var(--spacing-md);
+            }
+            
+            .c-footer__links {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-md);
+            }
+            
+            .c-footer__section {
+                gap: var(--spacing-md);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .c-logo__text {
+                font-size: 48px;
+                letter-spacing: -2px;
+            }
+            
+            .c-search__input {
+                height: 40px;
+                font-size: var(--font-size-base);
+            }
+            
+            .c-nav {
+                gap: var(--spacing-sm);
+            }
+            
+            .c-nav__link {
+                font-size: 12px;
+                padding: var(--spacing-xs);
+            }
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .c-logo,
+        .c-search,
+        .c-buttons {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .c-search {
+            animation-delay: 0.1s;
+        }
+        
+        .c-buttons {
+            animation-delay: 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="l-header" role="banner">
+        <nav class="c-nav" role="navigation" aria-label="Navegación principal">
+            <a href="#" class="c-nav__link">Gmail</a>
+            <a href="#" class="c-nav__link">Imágenes</a>
+            <button class="c-apps-menu" aria-label="Menú de aplicaciones de Google" title="Aplicaciones de Google"></button>
+            <div class="c-avatar" aria-label="Cuenta de usuario" title="Cuenta de Google">U</div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="l-main" role="main">
+        <!-- Google Logo -->
+        <div class="c-logo">
+            <h1 class="c-logo__text">
+                <span class="letter-g1">G</span><span class="letter-o1">o</span><span class="letter-o2">o</span><span class="letter-g2">g</span><span class="letter-l">l</span><span class="letter-e">e</span>
+            </h1>
+        </div>
+
+        <!-- Search Form -->
+        <form class="c-search" id="search-form" role="search" aria-label="Búsqueda">
+            <div class="c-search__container">
+                <div class="c-search__icon" aria-hidden="true"></div>
+                <input 
+                    type="text" 
+                    class="c-search__input" 
+                    id="search-input"
+                    aria-label="Buscar" 
+                    autocomplete="off"
+                    spellcheck="false"
+                    title="Buscar"
+                    maxlength="2048"
+                >
+                <button type="button" class="c-search__mic" aria-label="Búsqueda por voz" title="Búsqueda por voz"></button>
+            </div>
+        </form>
+
+        <!-- Action Buttons -->
+        <div class="c-buttons">
+            <button type="submit" form="search-form" class="c-button" id="search-button">
+                Buscar con Google
+            </button>
+            <button type="button" class="c-button" id="lucky-button">
+                Voy a tener suerte
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="l-footer" role="contentinfo">
+        <div class="c-footer__country">México</div>
+        <div class="c-footer__links">
+            <div class="c-footer__section">
+                <a href="#" class="c-footer__link">Sobre Google</a>
+                <a href="#" class="c-footer__link">Publicidad</a>
+                <a href="#" class="c-footer__link">Negocios</a>
+                <a href="#" class="c-footer__link">Cómo funciona la Búsqueda</a>
+            </div>
+            <div class="c-footer__section">
+                <a href="#" class="c-footer__link">Privacidad</a>
+                <a href="#" class="c-footer__link">Condiciones</a>
+                <a href="#" class="c-footer__link">Configuración</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Google Clone Application
+         * Implementación modular con separación de responsabilidades
+         */
+        
+        // ===== CONFIGURATION MODULE =====
+        const Config = {
+            SEARCH_URL: 'https://www.google.com/search',
+            LUCKY_URL: 'https://www.google.com/search?btnI=1',
+            MIN_QUERY_LENGTH: 1,
+            MAX_QUERY_LENGTH: 2048,
+            ENTER_KEY: 'Enter'
+        };
+        
+        // ===== VALIDATION MODULE =====
+        class SearchValidator {
+            /**
+             * Valida la consulta de búsqueda
+             * @param {string} query - Consulta a validar
+             * @returns {Object} Resultado de validación
+             */
+            static validate(query) {
+                const trimmedQuery = query.trim();
+                
+                const validationRules = [
+                    {
+                        test: () => trimmedQuery.length >= Config.MIN_QUERY_LENGTH,
+                        message: 'La búsqueda debe contener al menos un carácter'
+                    },
+                    {
+                        test: () => trimmedQuery.length <= Config.MAX_QUERY_LENGTH,
+                        message: `La búsqueda no puede exceder ${Config.MAX_QUERY_LENGTH} caracteres`
+                    }
+                ];
+                
+                const failedRule = validationRules.find(rule => !rule.test());
+                
+                return {
+                    isValid: !failedRule,
+                    message: failedRule ? failedRule.message : null,
+                    sanitizedQuery: this.sanitizeQuery(trimmedQuery)
+                };
+            }
+            
+            /**
+             * Sanitiza la consulta removiendo caracteres peligrosos
+             * @param {string} query - Consulta a sanitizar
+             * @returns {string} Consulta sanitizada
+             */
+            static sanitizeQuery(query) {
+                return query
+                    .replace(/[<>'"&]/g, '') // Remover caracteres HTML peligrosos
+                    .trim();
+            }
+        }
+        
+        // ===== URL BUILDER MODULE =====
+        class URLBuilder {
+            /**
+             * Construye URL de búsqueda de Google
+             * @param {string} query - Consulta de búsqueda
+             * @param {boolean} isLucky - Si es búsqueda "Voy a tener suerte"
+             * @returns {string} URL construida
+             */
+            static buildSearchURL(query, isLucky = false) {
+                const baseURL = isLucky ? Config.LUCKY_URL : Config.SEARCH_URL;
+                const params = new URLSearchParams();
+                
+                if (!isLucky) {
+                    params.append('q', query);
+                } else {
+                    params.append('q', query);
+                }
+                
+                return `${baseURL}${isLucky ? '&' : '?'}${params.toString()}`;
+            }
+        }
+        
+        // ===== ANALYTICS MODULE =====
+        class Analytics {
+            /**
+             * Registra evento de búsqueda
+             * @param {string} type - Tipo de búsqueda ('normal' | 'lucky')
+             * @param {string} query - Consulta realizada
+             */
+            static trackSearch(type, query) {
+                // En un entorno real, aquí enviarías datos a Google Analytics
+                console.log(`Search Event: ${type}`, {
+                    query: query,
+                    timestamp: new Date().toISOString(),
+                    queryLength: query.length
+                });
+                
+                // Ejemplo de tracking real (comentado para demo)
+                // gtag('event', 'search', {
+                //     search_term: query,
+                //     event_category: 'engagement',
+                //     event_label: type
+                // });
+            }
+        }
+        
+        // ===== UI FEEDBACK MODULE =====
+        class UIFeedback {
+            /**
+             * Muestra feedback visual al usuario
+             * @param {string} message - Mensaje a mostrar
+             * @param {string} type - Tipo de mensaje ('error' | 'success')
+             */
+            static showMessage(message, type = 'error') {
+                // Crear elemento de mensaje
+                const messageElement = document.createElement('div');
+                messageElement.className = `c-message c-message--${type}`;
+                messageElement.textContent = message;
+                messageElement.setAttribute('role', 'alert');
+                
+                // Estilos dinámicos
+                Object.assign(messageElement.style, {
+                    position: 'fixed',
+                    top: '20px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    padding: '12px 24px',
+                    borderRadius: '8px',
+                    backgroundColor: type === 'error' ? '#fee' : '#efe',
+                    color: type === 'error' ? '#c33' : '#363',
+                    border: `1px solid ${type === 'error' ? '#fcc' : '#cfc'}`,
+                    zIndex: '1000',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                    opacity: '0',
+                    transition: 'opacity 0.3s ease'
+                });
+                
+                // Insertar en DOM
+                document.body.appendChild(messageElement);
+                
+                // Animación de entrada
+                requestAnimationFrame(() => {
+                    messageElement.style.opacity = '1';
+                });
+                
+                // Auto-remover después de 3 segundos
+                setTimeout(() => {
+                    messageElement.style.opacity = '0';
+                    setTimeout(() => {
+                        messageElement.remove();
+                    }, 300);
+                }, 3000);
+            }
+        }
+        
+        // ===== MAIN SEARCH APPLICATION =====
+        class GoogleSearchApp {
+            constructor() {
+                this.searchInput = document.getElementById('search-input');
+                this.searchForm = document.getElementById('search-form');
+                this.searchButton = document.getElementById('search-button');
+                this.luckyButton = document.getElementById('lucky-button');
+                
+                this.init();
+            }
+            
+            /**
+             * Inicializa la aplicación
+             */
+            init() {
+                this.bindEvents();
+                this.focusSearchInput();
+                this.setupAccessibility();
+            }
+            
+            /**
+             * Configura event listeners
+             */
+            bindEvents() {
+                // Submit del formulario
+                this.searchForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSearch();
+                });
+                
+                // Búsqueda normal
+                this.searchButton.addEventListener('click', () => {
+                    this.handleSearch();
+                });
+                
+                // Voy a tener suerte
+                this.luckyButton.addEventListener('click', () => {
+                    this.handleLuckySearch();
+                });
+                
+                // Tecla Enter en input
+                this.searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === Config.ENTER_KEY) {
+                        e.preventDefault();
+                        this.handleSearch();
+                    }
+                });
+                
+                // Feedback visual en input
+                this.setupInputFeedback();
+            }
+            
+            /**
+             * Configura feedback visual del input
+             */
+            setupInputFeedback() {
+                let timeout;
+                
+                this.searchInput.addEventListener('input', () => {
+                    clearTimeout(timeout);
+                    
+                    // Validación en tiempo real (con debounce)
+                    timeout = setTimeout(() => {
+                        const query = this.searchInput.value;
+                        const validation = SearchValidator.validate(query);
+                        
+                        if (query.length > 0 && !validation.isValid) {
+                            this.searchInput.style.borderColor = '#ea4335';
+                            this.searchInput.setAttribute('aria-invalid', 'true');
+                        } else {
+                            this.searchInput.style.borderColor = '';
+                            this.searchInput.removeAttribute('aria-invalid');
+                        }
+                    }, 300);
+                });
+            }
+            
+            /**
+             * Maneja la búsqueda normal
+             */
+            handleSearch() {
+                const query = this.searchInput.value;
+                const validation = SearchValidator.validate(query);
+                
+                if (!validation.isValid) {
+                    UIFeedback.showMessage(validation.message, 'error');
+                    this.searchInput.focus();
+                    return;
+                }
+                
+                // Analytics tracking
+                Analytics.trackSearch('normal', validation.sanitizedQuery);
+                
+                // Construir URL y redireccionar
+                const searchURL = URLBuilder.buildSearchURL(validation.sanitizedQuery);
+                
+                // Mostrar feedback de éxito antes de redireccionar
+                UIFeedback.showMessage('Redirigiendo a Google...', 'success');
+                
+                // Redirección con pequeño delay para mostrar feedback
+                setTimeout(() => {
+                    window.location.href = searchURL;
+                }, 500);
+            }
+            
+            /**
+             * Maneja la búsqueda "Voy a tener suerte"
+             */
+            handleLuckySearch() {
+                const query = this.searchInput.value;
+                const validation = SearchValidator.validate(query);
+                
+                if (!validation.isValid) {
+                    UIFeedback.showMessage(validation.message, 'error');
+                    this.searchInput.focus();
+                    return;
+                }
+                
+                // Analytics tracking
+                Analytics.trackSearch('lucky', validation.sanitizedQuery);
+                
+                // Construir URL y redireccionar
+                const luckyURL = URLBuilder.buildSearchURL(validation.sanitizedQuery, true);
+                
+                // Mostrar feedback de éxito antes de redireccionar
+                UIFeedback.showMessage('¡Voy a tener suerte! Redirigiendo...', 'success');
+                
+                // Redirección con pequeño delay para mostrar feedback
+                setTimeout(() => {
+                    window.location.href = luckyURL;
+                }, 500);
+            }
+            
+            /**
+             * Enfoca el input de búsqueda al cargar
+             */
+            focusSearchInput() {
+                // Usar requestAnimationFrame para asegurar que el DOM esté listo
+                requestAnimationFrame(() => {
+                    this.searchInput.focus();
+                });
+            }
+            
+            /**
+             * Configura mejoras de accesibilidad
+             */
+            setupAccessibility() {
+                // Anunciar cuando el input está enfocado
+                this.searchInput.addEventListener('focus', () => {
+                    this.searchInput.setAttribute('aria-describedby', 'search-instructions');
+                    
+                    // Crear instrucciones si no existen
+                    if (!document.getElementById('search-instructions')) {
+                        const instructions = document.createElement('div');
+                        instructions.id = 'search-instructions';
+                        instructions.className = 'u-visually-hidden';
+                        instructions.textContent = 'Escribe tu búsqueda y presiona Enter o haz clic en Buscar con Google';
+                        document.body.appendChild(instructions);
+                    }
+                });
+                
+                // Configurar teclas de acceso rápido
+                document.addEventListener('keydown', (e) => {
+                    // Alt + S para enfocar búsqueda
+                    if (e.altKey && e.key === 's') {
+                        e.preventDefault();
+                        this.searchInput.focus();
+                        this.searchInput.select();
+                    }
+                });
+            }
+        }
+        
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar que todos los elementos necesarios estén presentes
+            const requiredElements = [
+                'search-input',
+                'search-form', 
+                'search-button',
+                'lucky-button'
+            ];
+            
+            const missingElements = requiredElements.filter(id => !document.getElementById(id));
+            
+            if (missingElements.length > 0) {
+                console.error('Elementos requeridos no encontrados:', missingElements);
+                return;
+            }
+            
+            // Inicializar aplicación
+            try {
+                const app = new GoogleSearchApp();
+                console.log('Google Clone App initialized successfully');
+                
+                // Exponer app globalmente para debugging (solo en desarrollo)
+                if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                    window.GoogleApp = app;
+                }
+            } catch (error) {
+                console.error('Error al inicializar Google Clone App:', error);
+                UIFeedback.showMessage('Error al cargar la aplicación', 'error');
+            }
+        });
+        
+        // ===== ERROR HANDLING =====
+        window.addEventListener('error', (event) => {
+            console.error('JavaScript Error:', event.error);
+            UIFeedback.showMessage('Ocurrió un error inesperado', 'error');
+        });
+        
+        // ===== PERFORMANCE MONITORING =====
+        window.addEventListener('load', () => {
+            // Medir tiempo de carga
+            const loadTime = performance.now();
+            console.log(`Page loaded in ${loadTime.toFixed(2)}ms`);
+            
+            // Medir métricas de rendimiento si están disponibles
+            if ('PerformanceObserver' in window) {
+                const observer = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        if (entry.entryType === 'largest-contentful-paint') {
+                            console.log(`LCP: ${entry.startTime.toFixed(2)}ms`);
+                        }
+                        if (entry.entryType === 'first-input') {
+                            console.log(`FID: ${entry.processingStart - entry.startTime}ms`);
+                        }
+                    }
+                });
+                
+                try {
+                    observer.observe({ entryTypes: ['largest-contentful-paint', 'first-input'] });
+                } catch (e) {
+                    // Browser doesn't support these entry types
+                    console.log('Performance monitoring not fully supported');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
